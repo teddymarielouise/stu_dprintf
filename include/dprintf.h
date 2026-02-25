@@ -16,7 +16,7 @@ struct print_table  {
     int (*fptr)(va_list ap, int fd);
 };
 
-int stu_dprintf(const char *pattern, ...);
+int stu_dprintf(int fd, const char *pattern, ...);
 
 #endif
 
