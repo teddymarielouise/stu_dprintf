@@ -18,6 +18,20 @@ struct print_table  {
 
 int stu_dprintf(int fd, const char *pattern, ...);
 
+unsigned int stu_strlen(const char *str);
+int stu_put_nbr(long n, const char *base, unsigned int base_len, int fd);
+int nb_len_str(long nb, unsigned int base_len);
+int find_format_and_print(int fd, char specifier, va_list ap);
+
+int c(va_list ap, int fd);
+int s(va_list ap, int fd);
+int d(va_list ap, int fd);
+int pc(va_list ap, int fd);
+int x(va_list ap, int fd);
+int p(va_list ap, int fd);
+int b(va_list ap, int fd);
+int o(va_list ap, int fd);
+
 #endif
 
 
