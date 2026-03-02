@@ -1,28 +1,34 @@
-NAME = libstu.a
-SRCS = $(wildcard *.c)
-OBJS = $(SRCS:.c=.o)
+NAME        = libstu.a
+CC          = cc
+CFLAGS      = -Wall -Wextra -Werror -Iinclude
 
-TEST_SRCS = $(wildcard test/*.c)
-TEST_OBJS = $(TEST_SRCS:.c=.o)
+SRCS        = $(wildcard src/*.c)
+OBJS        = $(SRCS:.c=.o)
 
-CFLAGS = -Wall -Wextra -Werror
+TEST_SRCS   = $(wildcard test/*.c)
+TEST_OBJS   = $(TEST_SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
-        ar rc $(NAME) $(OBJS)
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
 
-ut.out: $(OBJS) $(TEST_OBJS)
-        $(CC) $(CFLAGS) $(OBJS) $(TEST_OBJS) -lcriterion -o ut.out
+# $(NAME): $(OBJS)
+# 	ar rcs $(NAME) $(OBJS)
+
+ut.out: $(OBJS) $(TEST_OBJS) libstu.a
+	$(CC) $(CFLAGS) $(OBJS) $(TEST_OBJS) libstu.a -lcriterion -o ut.out
 
 clean:
-        rm -f $(OBJS)
-        rm -f $(TEST_OBJS)
+	rm -f $(OBJS) $(TEST_OBJS)
 
 fclean: clean
-        rm -f $(NAME)
-        rm -f ut.out
+	rm -f $(NAME) ut.out
 
 re: fclean all
+
+libstu.a:
+	$(MAKE) -C ../libstu libstu.a
+	cp ../libstu/libstu.a .
 
 .PHONY: all clean fclean re
