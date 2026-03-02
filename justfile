@@ -6,7 +6,7 @@ build_lib:
         rm -f *.o
 
 test: build_lib
-        gcc {{CFLAGS}} test/*.c -L. -lstu -lcriterion -o unit_test.out
+        gcc {{CFLAGS}} test/*.c src/*.c -lcriterion -o unit_test.out
         ./unit_test.out
 
 clean:
