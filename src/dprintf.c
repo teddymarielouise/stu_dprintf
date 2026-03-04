@@ -5,6 +5,7 @@
  * 1st author:  teddy.marielouise
  * description: main function
  */
+
 #include <unistd.h>
 #include "dprintf.h"
 
@@ -35,19 +36,6 @@ int stu_dprintf(int fd, const char *pattern, ...)
     va_end(ap);
     return (total_len);
 }
-/*
-static int positive(va_list ap, int fd)
-{
-    int nb = va_arg(ap, int);
-    int count = 0;
-
-    if (nb >= 0) {
-        count += write(fd, "+", 1);
-    }else {
-        count += write(fd, "-", 1);
-    }
-    return (count + stu_put_nbr((long) nb, "0123456789", 10, fd));
-}*/
 
 static int positive(va_list ap, int fd)
 {
