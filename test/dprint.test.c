@@ -3,7 +3,7 @@
  * project: dprint
  * created on:  2026-02-24 - 10:23 +0100
  * 1st author:  teddy.marielouise
- * description: test
+ * description: test criterion
  */
 
 #include "dprintf.h"
