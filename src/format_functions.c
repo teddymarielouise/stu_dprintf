@@ -1,3 +1,11 @@
+/*
+ * E89 Pedagogical & Technical Lab
+ * project: dprintf
+ * created on:  2026-03-04 - 11:38 +0100
+ * 1st author:  teddy.marielouise
+ * description: functions that manage %*
+ */
+
 #include <unistd.h>
 #include "dprintf.h"
 

@@ -25,7 +25,9 @@ const unsigned int PRINT_TABLE_LEN = sizeof(PRINT_TABLE) /
 
 unsigned int stu_strlen(const char *str)
 {
-    unsigned int length = 0;
+    unsigned int length;
+
+    length = 0;
     while (str && str[length] != '\0') {
         length += 1;
     }
