@@ -8,41 +8,22 @@
 #include <unistd.h>
 #include "dprintf.h"
 
-unsigned int stu_strlen(const char *str);
-int stu_put_nbr(long n, const char *base, unsigned int base_len, int fd);
-int nb_len_str(long nb, unsigned int base_len);
-int find_format_and_print(int fd, char specifier, va_list ap);
-
-const struct print_table PRINT_TABLE[] = {
-    {'c', c},
-    {'s', s},
-    {'d', d},
-    {'x', x},
-    {'p', p},
-    {'b', b},
-    {'o', o},
-    {'%', pc}
-};
-
-const unsigned int PRINT_TABLE_LEN = sizeof(PRINT_TABLE) /
-    sizeof(struct print_table);
+static int positive(va_list ap, int fd);
 
 int stu_dprintf(int fd, const char *pattern, ...)
 {
     va_list ap;
     int i;
     int total_len;
-    char plus;
 
     i = 0;
     total_len = 0;
-    plus = '+';
     va_start(ap, pattern);
     while (pattern[i] != '\0') {
-        if (pattern[i] == '%' && pattern[i + 1] == '+') {
-            total_len += write(fd, &plus, 1);
+        if (pattern[i] == '%' && pattern[i + 1] == '+'
+            && pattern[i + 2] == 'd' ) {
+            total_len += positive(ap, fd);
             i += 2;
-            total_len += find_format_and_print(fd, pattern[i], ap);
         } else if (pattern[i] == '%' && pattern[i + 1] != '\0') {
             i += 1;
             total_len += find_format_and_print(fd, pattern[i], ap);
@@ -54,56 +35,29 @@ int stu_dprintf(int fd, const char *pattern, ...)
     va_end(ap);
     return (total_len);
 }
-
-unsigned int stu_strlen(const char *str)
+/*
+static int positive(va_list ap, int fd)
 {
-    unsigned int length = 0;
-    while (str && str[length] != '\0') {
-        length += 1;
-    }
-    return (length);
-}
-
-int stu_put_nbr(long n, const char *base,
-                       unsigned int base_len, int fd)
-{
+    int nb = va_arg(ap, int);
     int count = 0;
 
-    if (n >= base_len) {
-        count += stu_put_nbr(n / base_len, base, base_len, fd);
+    if (nb >= 0) {
+        count += write(fd, "+", 1);
+    }else {
+        count += write(fd, "-", 1);
     }
-    write(fd, &base[n % base_len], 1);
-    return (nb_len_str(n, base_len));
-}
+    return (count + stu_put_nbr((long) nb, "0123456789", 10, fd));
+}*/
 
-int nb_len_str(long nb, unsigned int base_len)
+static int positive(va_list ap, int fd)
 {
-    int i;
+    int nb;
+    int count;
 
-    i = 0;
-    if (nb < 0) {
-        nb =- nb;
+    count = 0;
+    nb = va_arg(ap, int);
+    if (nb >= 0) {
+        count += write(fd, "+", 1);
     }
-    while (nb >= base_len) {
-        nb /= base_len;
-        i += 1;
-    }
-    return (i + 1);
-}
-
-int find_format_and_print(int fd, char specifier, va_list ap)
-{
-    unsigned int j;
-    int len;
-
-    j = 0;
-    len = 0;
-    while (j < PRINT_TABLE_LEN) {
-        if (specifier == PRINT_TABLE[j].name) {
-            len = PRINT_TABLE[j].fptr(ap, fd);
-            return (len);
-        }
-        j += 1;
-    }
-    return (0);
+    return (count += stu_put_nbr((long) nb, "0123456789", 10, fd));
 }

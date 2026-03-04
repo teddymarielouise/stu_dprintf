@@ -13,8 +13,8 @@ all: $(NAME)
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
-# $(NAME): $(OBJS)
-# 	ar rcs $(NAME) $(OBJS)
+printf.a: $(OBJS)
+	ar rc printf.a $(OBJS)
 
 ut.out: $(OBJS) $(TEST_OBJS) libstu.a
 	$(CC) $(CFLAGS) $(OBJS) $(TEST_OBJS) libstu.a -lcriterion -o ut.out

@@ -3,14 +3,17 @@
 
 int c(va_list ap, int fd)
 {
-    char character = (char) va_arg(ap, int);
+    char character;
+
+    character = (char) va_arg(ap, int);
     return (write(fd, &character, 1));
 }
 
 int s(va_list ap, int fd)
 {
-    char *str = va_arg(ap, char *);
+    char *str;
 
+    str = va_arg(ap, char *);
     if (str == NULL) {
         str = "(null)";
     }
@@ -19,10 +22,12 @@ int s(va_list ap, int fd)
 
 int d(va_list ap, int fd)
 {
-    int nb = va_arg(ap, int);
-    int count = 0;
+    int nb;
+    int count;
     unsigned int n;
 
+    nb = va_arg(ap, int);
+    count = 0;
     if (nb < 0) {
         count += write(fd, "-", 1);
         n = (unsigned int)(-nb);
@@ -34,14 +39,18 @@ int d(va_list ap, int fd)
 
 int pc(va_list ap, int fd)
 {
-    char p = '%';
+    char p;
+
+    p = '%';
     (void)ap;
     return (write(fd, &p, 1));
 }
 
 int x(va_list ap, int fd)
 {
-    unsigned int nb = va_arg(ap, unsigned int);
+    unsigned int nb;
+
+    nb = va_arg(ap, unsigned int);
     return (stu_put_nbr((unsigned long) nb, "0123456789abcdef", 16, fd));
 }
 
@@ -59,12 +68,16 @@ int p(va_list ap, int fd)
 
 int b(va_list ap, int fd)
 {
-    unsigned int nb = va_arg(ap, unsigned int);
+    unsigned int nb;
+
+    nb = va_arg(ap, unsigned int);
     return (stu_put_nbr((long) nb, "01", 2, fd));
 }
 
 int o(va_list ap, int fd)
 {
-    unsigned int nb = va_arg(ap, unsigned int);
+    unsigned int nb;
+
+    nb = va_arg(ap, unsigned int);
     return (stu_put_nbr((long) nb, "01234567", 8, fd));
 }

@@ -66,3 +66,21 @@ Test(stu_dprintf, fd_stderr, .init = redirect_all_std) {
     cr_assert(eq(i32, ret, 14));
     cr_assert_stderr_eq_str("Critical Error");
 }
+
+Test(stu_dprintf, positive_negative, .init = redirect_all_std)
+{
+    int n = stu_dprintf(1, "%+d", -2);
+    cr_assert(eq(i32, n, 2));
+    cr_assert_stdout_eq_str("-2");
+}
+
+Test(stu_dprintf, ptr, .init = redirect_all_std)
+{
+    char *ptr;
+    int n;
+
+    ptr = (void *) 0;
+    n = stu_dprintf(1, "%p", ptr);
+    cr_assert_eq(n, 6);
+    cr_assert_stdout_eq_str("(null)");
+}
