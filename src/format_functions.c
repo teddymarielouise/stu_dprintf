@@ -31,18 +31,19 @@ int s(va_list ap, int fd)
 int d(va_list ap, int fd)
 {
     int nb;
-    int count;
-    unsigned int n;
+    int n;
+    unsigned long abs_nb;
 
+    n = 0;
     nb = va_arg(ap, int);
-    count = 0;
     if (nb < 0) {
-        count += write(fd, "-", 1);
-        n = (unsigned int)(-nb);
+        n += write(fd, "-", 1);
+        abs_nb = (unsigned long) -((long) nb);
     } else {
-        n = (unsigned int)nb;
+        abs_nb = (unsigned long) nb;
     }
-    return (count + stu_put_nbr(n, "0123456789", 10, fd));
+    n += stu_put_nbr(abs_nb, "0123456789", 10, fd);
+    return (n);
 }
 
 int pc(va_list ap, int fd)
@@ -79,7 +80,7 @@ int b(va_list ap, int fd)
     unsigned int nb;
 
     nb = va_arg(ap, unsigned int);
-    return (stu_put_nbr((long) nb, "01", 2, fd));
+    return (stu_put_nbr((unsigned long) nb, "01", 2, fd));
 }
 
 int o(va_list ap, int fd)
@@ -87,5 +88,5 @@ int o(va_list ap, int fd)
     unsigned int nb;
 
     nb = va_arg(ap, unsigned int);
-    return (stu_put_nbr((long) nb, "01234567", 8, fd));
+    return (stu_put_nbr((unsigned long) nb, "01234567", 8, fd));
 }
