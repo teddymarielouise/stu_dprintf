@@ -43,6 +43,48 @@ Test(stu_dprintf, int_negative, .init = redirect_all_std) {
     cr_assert_stdout_eq_str("-123");
 }
 
+Test(stu_dprintf, int_positive, .init = redirect_all_std) {
+    int ret = stu_dprintf(1, "%d", 123);
+    cr_assert(eq(i32, ret, 3));
+    cr_assert_stdout_eq_str("123");
+}
+
+Test(stu_dprintf, binaire_pos, .init = redirect_all_std) {
+    int ret = stu_dprintf(1, "%b", 123);
+    cr_assert(eq(i32, ret, 7));
+    cr_assert_stdout_eq_str("1111011");
+}
+
+Test(stu_dprintf, binaire_neg, .init = redirect_all_std) {
+    int ret = stu_dprintf(1, "%b", -42);
+    cr_assert(eq(i32, ret, 32));
+    cr_assert_stdout_eq_str("11111111111111111111111111010110");
+}
+
+Test(stu_dprintf, octa_pos, .init = redirect_all_std) {
+    int ret = stu_dprintf(1, "%o", 123);
+    cr_assert(eq(i32, ret, 3));
+    cr_assert_stdout_eq_str("173");
+}
+
+Test(stu_dprintf, octa_neg, .init = redirect_all_std) {
+    int ret = stu_dprintf(1, "%o", -42);
+    cr_assert(eq(i32, ret, 11));
+    cr_assert_stdout_eq_str("37777777726");
+}
+
+Test(stu_dprintf, hexa_pos, .init = redirect_all_std) {
+    int ret = stu_dprintf(1, "%x", 42);
+    cr_assert(eq(i32, ret, 2));
+    cr_assert_stdout_eq_str("2a");
+}
+
+Test(stu_dprintf, hexa_neg, .init = redirect_all_std) {
+    int ret = stu_dprintf(1, "%x", -42);
+    cr_assert(eq(i32, ret, 8));
+    cr_assert_stdout_eq_str("ffffffd6");
+}
+
 Test(stu_dprintf, int_min, .init = redirect_all_std) {
     int ret = stu_dprintf(1, "%d", INT_MIN);
     cr_assert(eq(i32, ret, 11));
