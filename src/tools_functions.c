@@ -34,16 +34,12 @@ unsigned int stu_strlen(const char *str)
     return (length);
 }
 
-int stu_put_nbr(long nb, const char *base, unsigned int base_len, int fd)
+int stu_put_nbr(unsigned long nb, const char *base, unsigned int base_len, int fd)
 {
     int count;
 
     count = 0;
-    if (nb < 0) {
-        count += write(fd, "-", 1);
-        nb = -nb;
-    }
-    if (nb >= (long) base_len) {
+    if (nb >= (unsigned long) base_len) {
         count += stu_put_nbr(nb / base_len, base, base_len, fd);
     }
     return (count += write(fd, &base[nb % base_len], 1));
