@@ -40,12 +40,18 @@ int stu_dprintf(int fd, const char *pattern, ...)
 static int positive(va_list ap, int fd)
 {
     int nb;
-    int count;
+    int n;
+    unsigned long abs_nb;
 
-    count = 0;
+    n = 0;
     nb = va_arg(ap, int);
     if (nb >= 0) {
-        count += write(fd, "+", 1);
+        n += write(fd, "+", 1);
+        abs_nb = (unsigned long) nb;
+    } else {
+        n += write(fd, "-", 1);
+        abs_nb = (unsigned long) -((long) nb);
     }
-    return (count += stu_put_nbr((long) nb, "0123456789", 10, fd));
+    n += stu_put_nbr(abs_nb, "0123456789", 10, fd);
+    return (n);
 }
